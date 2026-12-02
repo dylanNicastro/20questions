@@ -34,15 +34,36 @@ Create a `.env` file in the project root (it is gitignored, so it must be recrea
 OPENROUTER_API_KEY=your-key-here
 ```
 
+## Project layout
+
+```
+experiment.py             Experiment A entry point
+selection_experiment.py   Experiment B entry point
+twenty_questions/         Core code
+    config.py             Models, parameters, paths, budget
+    game.py               Rules, prompts, model interactions
+    llm.py                OpenRouter requests, retries, cost tracking
+    word_bank.py          Word bank loading and guess matching
+    run_config.py         Saves each experiment's configuration
+    storage.py            JSON Lines files and timestamps
+scripts/                  Manual checks (some make paid API calls)
+tests/                    Free, mocked tests
+data/                     Word bank (plus pre-alias copy and alias proposals)
+results/                  Experiment output, API usage log, pilot data
+```
+
+Run everything from the project root: paths to `data/`, `results/` and `.env` are relative to it.
+
 ## Check that everything works
 
-Run from the project root, in this order:
+In this order:
 
 ```bash
-python test_guess.py           # Free: guess matching
-python test_payloads.py        # Free: API message structure (one warning is expected)
-python check_models.py         # Paid: one short call per model
-python run_sample_game.py      # Paid: one full game, saved to results/test_game.json
+python -m tests.test_guess             # Free: guess matching
+python -m tests.test_payloads          # Free: API message structure (one warning is expected)
+python -m scripts.word_bank_summary    # Free: word bank statistics
+python -m scripts.check_models         # Paid: one short call per model
+python -m scripts.run_sample_game      # Paid: one full game, saved to results/test_game.json
 ```
 
 ## Running the experiments
@@ -65,7 +86,7 @@ concepts, word bank hash and git commit. Resuming with different settings is ref
 
 ## Working across machines
 
-- Settings live in `config.py`. The budget (`BUDGET_USD`) is enforced against `results/api_usage.jsonl`.
+- Settings live in `twenty_questions/config.py`. The budget (`BUDGET_USD`) is enforced against `results/api_usage.jsonl`.
 - Commit and push before switching machines, and pull before starting. Results and the API usage
   log are tracked in git, so the budget and resumption only carry over if they are up to date.
 - Never run experiments on two machines at once: the results and usage logs would diverge.

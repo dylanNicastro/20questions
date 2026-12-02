@@ -7,12 +7,11 @@ settings. Each session's git commit is appended to the file's "sessions" list.
 import hashlib
 import json
 import subprocess
-from datetime import datetime, timezone
 from pathlib import Path
 
-import game
-import word_bank
-from config import MODELS, MODEL_PARAMS, TEMPERATURE, MAX_TOKENS, MAX_QUESTIONS
+from . import game, word_bank
+from .config import MODELS, MODEL_PARAMS, TEMPERATURE, MAX_TOKENS, MAX_QUESTIONS
+from .storage import utc_now
 
 
 def config_path(output_path):
@@ -89,7 +88,7 @@ def save_or_check_run_config(output_path, config):
     else:
         saved = {"config": config, "sessions": []}
 
-    session = {"started": datetime.now(timezone.utc).isoformat(), **git_state()}
+    session = {"started": utc_now(), **git_state()}
     saved["sessions"].append(session)
 
     path.parent.mkdir(parents=True, exist_ok=True)

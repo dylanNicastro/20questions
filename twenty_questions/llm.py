@@ -1,13 +1,12 @@
-import json
+"""OpenRouter requests with retries, cost logging and budget enforcement."""
 import os
 import time
-from datetime import datetime, timezone
-from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI, RateLimitError, APIConnectionError, InternalServerError
 
-from config import TEMPERATURE, MAX_TOKENS, BUDGET_USD, MODEL_PARAMS
+from .config import TEMPERATURE, MAX_TOKENS, BUDGET_USD, MODEL_PARAMS
+from .storage import append_jsonl, load_jsonl, utc_now
 
 load_dotenv()
 
@@ -17,8 +16,7 @@ client = OpenAI(
     max_retries=0,  # Retries are handled by request_with_retry
 )
 
-USAGE_PATH = Path("results/api_usage.jsonl")
-USAGE_PATH.parent.mkdir(parents=True, exist_ok=True)
+USAGE_PATH = "results/api_usage.jsonl"
 
 MAX_ATTEMPTS = 5
 RATE_LIMIT_WAIT = 60
@@ -29,11 +27,7 @@ _total_cost = None
 
 
 def load_logged_cost():
-    if not USAGE_PATH.exists():
-        return 0.0
-
-    with USAGE_PATH.open("r", encoding="utf-8") as f:
-        return sum(json.loads(line)["cost"] for line in f if line.strip())
+    return sum((record["cost"] for record in load_jsonl(USAGE_PATH)), 0.0)
 
 
 def get_total_cost():
@@ -43,6 +37,11 @@ def get_total_cost():
         _total_cost = load_logged_cost()
 
     return _total_cost
+
+
+def print_cost_summary(starting_cost):
+    print(f"Session cost: ${get_total_cost() - starting_cost:.6f}")
+    print(f"Total API spending: ${get_total_cost():.6f}")
 
 
 def request_with_retry(model, messages, temperature, max_tokens):
@@ -70,6 +69,8 @@ def request_with_retry(model, messages, temperature, max_tokens):
 
 
 def query_llm(model, messages, temperature=TEMPERATURE, max_tokens=MAX_TOKENS):
+    global _total_cost
+
     if get_total_cost() >= BUDGET_USD:
         raise RuntimeError("Experiment budget reached.")
 
@@ -82,7 +83,7 @@ def query_llm(model, messages, temperature=TEMPERATURE, max_tokens=MAX_TOKENS):
         raise RuntimeError("API did not return cost information.")
 
     record = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": utc_now(),
         "request_id": response.id,
         "model": model,
         "resolved_model": response.model,
@@ -91,11 +92,7 @@ def query_llm(model, messages, temperature=TEMPERATURE, max_tokens=MAX_TOKENS):
         "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
         "cost": float(cost),
     }
-
-    with USAGE_PATH.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record) + "\n")
-
-    global _total_cost
+    append_jsonl(record, USAGE_PATH)
     _total_cost = get_total_cost() + record["cost"]
 
     # Empty responses become "" so callers treat them as invalid and retry

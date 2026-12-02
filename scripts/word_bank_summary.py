@@ -1,9 +1,8 @@
+"""Prints word bank statistics (free). Run: python -m scripts.word_bank_summary"""
 from collections import Counter
-from word_bank import (
-    load_word_bank,
-    get_words,
-    get_word_entry,
-    is_correct_guess
+
+from twenty_questions.word_bank import (
+    load_word_bank, get_words, get_word_entry, is_correct_guess,
 )
 
 bank = load_word_bank()
@@ -13,9 +12,7 @@ print(f"Unique words: {len(set(get_words(bank)))}")
 
 print("\nCategory distribution:")
 
-counts = Counter(entry["category"] for entry in bank)
-
-for category, count in counts.items():
+for category, count in Counter(entry["category"] for entry in bank).items():
     print(f"{category}: {count}")
 
 entry = get_word_entry(bank, "smartphone")

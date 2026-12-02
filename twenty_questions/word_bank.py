@@ -1,8 +1,17 @@
+"""Word bank loading and guess matching."""
 import json
 import re
 import unicodedata
 
-from config import WORD_BANK_PATH
+from .config import WORD_BANK_PATH
+
+# Generic qualifiers ignored at the start of a guess ("regular screwdriver").
+# Descriptive qualifiers ("blue butterfly") are not ignored.
+GENERIC_QUALIFIERS = (
+    "regular", "standard", "normal", "ordinary", "typical",
+    "generic", "common", "basic", "plain",
+)
+QUALIFIER_PATTERN = r"^(?:(?:" + "|".join(GENERIC_QUALIFIERS) + r")\s+)+"
 
 
 def normalize_word(word):
@@ -27,13 +36,13 @@ def get_words(word_bank):
     return [entry["word"] for entry in word_bank]
 
 
-# Generic qualifiers ignored at the start of a guess ("regular screwdriver").
-# Descriptive qualifiers ("blue butterfly") are not ignored.
-GENERIC_QUALIFIERS = (
-    "regular", "standard", "normal", "ordinary", "typical",
-    "generic", "common", "basic", "plain",
-)
-QUALIFIER_PATTERN = r"^(?:(?:" + "|".join(GENERIC_QUALIFIERS) + r")\s+)+"
+def secret_fields(entry):
+    """The fields identifying a secret concept in result records."""
+    return {
+        "secret_word": entry["word"],
+        "secret_word_id": entry["id"],
+        "category": entry["category"],
+    }
 
 
 def is_correct_guess(entry, guess):

@@ -1,13 +1,21 @@
+"""Game rules, prompts and model interactions."""
 import random
 import re
 import uuid
-from datetime import datetime, timezone
 
-from config import MAX_QUESTIONS
-from llm import query_llm
-from word_bank import get_words, get_word_entry, is_correct_guess
+from openai import APIError
+
+from .config import MAX_QUESTIONS
+from .llm import query_llm
+from .storage import utc_now
+from .word_bank import get_words, get_word_entry, is_correct_guess, secret_fields
 
 MAX_ATTEMPTS = 3
+
+# Errors that fail a single game or selection without stopping an experiment:
+# a model repeatedly producing invalid output, or an API request failing after
+# its retries. Budget and cost-tracking errors (RuntimeError) are not included.
+GAME_ERRORS = (ValueError, APIError)
 
 SELECTION_PROMPT = (
     "You are playing 20 Questions as the responder. "
@@ -124,6 +132,18 @@ def select_secret_word(model, word_bank):
     raise ValueError("Responder failed to select a valid word.")
 
 
+def request_correction(messages, response, correction, description, attempt):
+    """Log an invalid response and append a correction for the next attempt."""
+    print(
+        f"[WARNING] Invalid {description} "
+        f"(attempt {attempt + 1}/{MAX_ATTEMPTS}): {response!r}"
+    )
+
+    if response:
+        messages.append({"role": "assistant", "content": response})
+    messages.append({"role": "user", "content": correction})
+
+
 def turn_message(turn):
     message = f"Turn {turn} of {MAX_QUESTIONS}."
 
@@ -164,14 +184,7 @@ def get_guesser_action(model, history, turn):
         else:
             correction = INVALID_ACTION_PROMPT
 
-        print(
-            f"[WARNING] Invalid guesser action "
-            f"(attempt {attempt + 1}/{MAX_ATTEMPTS}): {response!r}"
-        )
-
-        if response:
-            messages.append({"role": "assistant", "content": response})
-        messages.append({"role": "user", "content": correction})
+        request_correction(messages, response, correction, "guesser action", attempt)
 
     raise ValueError(
         f"Guesser failed to produce a valid action. "
@@ -209,17 +222,10 @@ def get_responder_answer(model, secret_word, history, question):
         if match:
             return match.group(1).capitalize()
 
-        print(
-            f"[WARNING] Invalid responder answer "
-            f"(attempt {attempt + 1}/{MAX_ATTEMPTS}): {response!r}"
+        request_correction(
+            messages, response, f"{INVALID_ANSWER_PROMPT}\nQuestion: {question}",
+            "responder answer", attempt,
         )
-
-        if response:
-            messages.append({"role": "assistant", "content": response})
-        messages.append({
-            "role": "user",
-            "content": f"{INVALID_ANSWER_PROMPT}\nQuestion: {question}",
-        })
 
     raise ValueError(
         f"Responder failed to produce a valid answer. "
@@ -302,12 +308,10 @@ def play_game(guesser, responder, word_bank, verbose=False, secret=None):
 
     return {
         "game_id": game_id,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": utc_now(),
         "guesser": guesser,
         "responder": responder,
-        "secret_word": secret["word"],
-        "secret_word_id": secret["id"],
-        "category": secret["category"],
+        **secret_fields(secret),
         "won": won,
         "turns": len(history),
         "history": history,

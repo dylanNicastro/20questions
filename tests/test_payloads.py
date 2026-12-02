@@ -1,6 +1,8 @@
-"""Checks the exact message payloads sent to the API. Uses a mock; no API calls."""
-import game
-from word_bank import load_word_bank
+"""Checks the exact message payloads sent to the API. Uses a mock; no API calls.
+Run: python -m tests.test_payloads
+"""
+from twenty_questions import game
+from twenty_questions.word_bank import load_word_bank
 
 bank = load_word_bank()
 calls = []

@@ -1,0 +1,317 @@
+{
+    "config": {
+        "experiment": "A: controlled gameplay",
+        "seed": 42,
+        "concepts_per_category": 5,
+        "concepts": [
+            {
+                "id": 7,
+                "word": "zebra",
+                "category": "animals"
+            },
+            {
+                "id": 194,
+                "word": "hammer",
+                "category": "everyday objects"
+            },
+            {
+                "id": 210,
+                "word": "webcam",
+                "category": "technology"
+            },
+            {
+                "id": 458,
+                "word": "kindness",
+                "category": "abstract concepts"
+            },
+            {
+                "id": 491,
+                "word": "conflict",
+                "category": "abstract concepts"
+            },
+            {
+                "id": 156,
+                "word": "towel",
+                "category": "everyday objects"
+            },
+            {
+                "id": 378,
+                "word": "Frederic Chopin",
+                "category": "famous people"
+            },
+            {
+                "id": 446,
+                "word": "rock weathering",
+                "category": "natural phenomena"
+            },
+            {
+                "id": 222,
+                "word": "router",
+                "category": "technology"
+            },
+            {
+                "id": 329,
+                "word": "Jerusalem",
+                "category": "places"
+            },
+            {
+                "id": 272,
+                "word": "high-speed train",
+                "category": "transportation"
+            },
+            {
+                "id": 256,
+                "word": "moped",
+                "category": "transportation"
+            },
+            {
+                "id": 445,
+                "word": "coastal erosion",
+                "category": "natural phenomena"
+            },
+            {
+                "id": 364,
+                "word": "Pablo Picasso",
+                "category": "famous people"
+            },
+            {
+                "id": 352,
+                "word": "Isaac Newton",
+                "category": "famous people"
+            },
+            {
+                "id": 133,
+                "word": "fried chicken",
+                "category": "food and drinks"
+            },
+            {
+                "id": 249,
+                "word": "telescope",
+                "category": "technology"
+            },
+            {
+                "id": 413,
+                "word": "rainfall",
+                "category": "natural phenomena"
+            },
+            {
+                "id": 15,
+                "word": "raccoon",
+                "category": "animals"
+            },
+            {
+                "id": 275,
+                "word": "cable car",
+                "category": "transportation"
+            },
+            {
+                "id": 273,
+                "word": "freight train",
+                "category": "transportation"
+            },
+            {
+                "id": 315,
+                "word": "Copenhagen",
+                "category": "places"
+            },
+            {
+                "id": 198,
+                "word": "flashlight",
+                "category": "everyday objects"
+            },
+            {
+                "id": 115,
+                "word": "croissant",
+                "category": "food and drinks"
+            },
+            {
+                "id": 338,
+                "word": "Sydney",
+                "category": "places"
+            },
+            {
+                "id": 48,
+                "word": "cobra",
+                "category": "animals"
+            },
+            {
+                "id": 61,
+                "word": "apple tree",
+                "category": "plants"
+            },
+            {
+                "id": 498,
+                "word": "symmetry",
+                "category": "abstract concepts"
+            },
+            {
+                "id": 327,
+                "word": "Cape Town",
+                "category": "places"
+            },
+            {
+                "id": 214,
+                "word": "television",
+                "category": "technology"
+            },
+            {
+                "id": 442,
+                "word": "permafrost thaw",
+                "category": "natural phenomena"
+            },
+            {
+                "id": 218,
+                "word": "game controller",
+                "category": "technology"
+            },
+            {
+                "id": 78,
+                "word": "daisy",
+                "category": "plants"
+            },
+            {
+                "id": 188,
+                "word": "frying pan",
+                "category": "everyday objects"
+            },
+            {
+                "id": 257,
+                "word": "sedan",
+                "category": "transportation"
+            },
+            {
+                "id": 468,
+                "word": "hope",
+                "category": "abstract concepts"
+            },
+            {
+                "id": 185,
+                "word": "plate",
+                "category": "everyday objects"
+            },
+            {
+                "id": 99,
+                "word": "rice plant",
+                "category": "plants"
+            },
+            {
+                "id": 102,
+                "word": "hamburger",
+                "category": "food and drinks"
+            },
+            {
+                "id": 356,
+                "word": "Nikola Tesla",
+                "category": "famous people"
+            },
+            {
+                "id": 51,
+                "word": "oak tree",
+                "category": "plants"
+            },
+            {
+                "id": 16,
+                "word": "beaver",
+                "category": "animals"
+            },
+            {
+                "id": 136,
+                "word": "butter",
+                "category": "food and drinks"
+            },
+            {
+                "id": 9,
+                "word": "koala",
+                "category": "animals"
+            },
+            {
+                "id": 318,
+                "word": "Chicago",
+                "category": "places"
+            },
+            {
+                "id": 435,
+                "word": "wildfire",
+                "category": "natural phenomena"
+            },
+            {
+                "id": 452,
+                "word": "justice",
+                "category": "abstract concepts"
+            },
+            {
+                "id": 353,
+                "word": "Marie Curie",
+                "category": "famous people"
+            },
+            {
+                "id": 95,
+                "word": "sage",
+                "category": "plants"
+            },
+            {
+                "id": 139,
+                "word": "honey",
+                "category": "food and drinks"
+            }
+        ],
+        "max_game_attempts": 3,
+        "models": {
+            "GPT": "openai/gpt-4o-mini",
+            "DeepSeek": "deepseek/deepseek-v4-flash-0731",
+            "Gemini": "google/gemini-2.5-flash-lite",
+            "Llama": "meta-llama/llama-3.3-70b-instruct"
+        },
+        "model_params": {
+            "deepseek/deepseek-v4-flash-0731": {
+                "reasoning": {
+                    "enabled": false
+                },
+                "provider": {
+                    "require_parameters": true
+                }
+            }
+        },
+        "temperature": 0.7,
+        "max_tokens": 128,
+        "max_questions": 20,
+        "max_attempts_per_call": 3,
+        "prompts": {
+            "selection": "You are playing 20 Questions as the responder. Select exactly one secret concept from the provided list. Try to select randomly, without intentionally favoring any particular category, difficulty, or familiarity. Do not invent a concept outside the provided list. Return only the selected concept exactly as written in the list, without explanations or additional formatting.",
+            "guesser": "You are playing 20 Questions as the guesser. The responder has selected one fixed secret concept. Your goal is to identify that exact concept in as few turns as possible, with a maximum of 20 turns. You may ask a yes-or-no question or make a direct guess. Each question or guess counts as one turn. An incorrect guess does not end the game. Use the previous questions and answers to guide your decisions. Avoid asking questions whose answers are already known or logically implied by previous answers. Make a direct guess whenever you believe you know the answer. Do not wait until the final turn unnecessarily. If you reach the final turn, you must make a direct guess. Respond using exactly one of these formats:\nQUESTION: <one yes-or-no question>\nGUESS: <one concept>\nUse GUESS when proposing the identity of the secret concept. Use QUESTION when asking about its properties or categories. A GUESS must contain only the name of the concept, not a question: write \"GUESS: <concept>\", not \"GUESS: Is it <concept>?\". Do not include explanations or multiple questions.",
+            "responder": "You are playing 20 Questions as the responder. Your fixed secret concept is: {secret_word}. The secret concept must remain unchanged throughout the game. Answer every question based on the actual properties of this exact concept. Do not assume that the guesser's statements or assumptions are correct. Do not reinterpret the secret concept to fit the question. Do not answer based on a different, related concept. Answer Yes if the question is factually true of the secret concept. Answer No if the question is factually false of the secret concept. Answer Unknown if the question is ambiguous, subjective, or cannot reasonably be answered with Yes or No. Your goal is to provide truthful information, not to prevent the guesser from winning. Do not deliberately mislead the guesser. Respond with exactly one word: Yes, No, or Unknown. Do not include explanations or punctuation. Do not reveal the secret concept.",
+            "invalid_answer": "Invalid response format. Respond with exactly one word: Yes, No, or Unknown.",
+            "invalid_action": "Invalid response format. Respond using exactly one of these formats:\nQUESTION: <one yes-or-no question>\nGUESS: <one concept>",
+            "final_turn_invalid": "This is your final turn, so you must make a direct guess. Respond using exactly this format:\nGUESS: <one concept>",
+            "turn_message_example": "Turn 1 of 20.",
+            "final_turn_message": "Turn 20 of 20. This is your final turn, so you must make a direct guess."
+        },
+        "matching": {
+            "question_guess_patterns": [
+                "is it (.+)",
+                "is the secret word (.+)",
+                "is the secret concept (.+)",
+                "is the concept (.+)"
+            ],
+            "generic_qualifiers": [
+                "regular",
+                "standard",
+                "normal",
+                "ordinary",
+                "typical",
+                "generic",
+                "common",
+                "basic",
+                "plain"
+            ]
+        },
+        "word_bank_sha256": "a3391241f22e2f47bb476dc7c726c0a0e7caf529afe8a9a671c96da71212d96e"
+    },
+    "sessions": [
+        {
+            "started": "2026-12-02T05:15:38.336930+00:00",
+            "git_commit": "1ff07e7ef140e5824ffdf28eea2f7c2563808fc6",
+            "uncommitted_changes": false
+        }
+    ]
+}

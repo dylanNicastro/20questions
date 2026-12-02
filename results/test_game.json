@@ -1,0 +1,111 @@
+{
+    "game_id": "562b2d85-e9b0-42d0-8863-86b429906b51",
+    "timestamp": "2026-12-02T04:50:58.754656+00:00",
+    "guesser": "openai/gpt-4o-mini",
+    "responder": "deepseek/deepseek-v4-flash-0731",
+    "secret_word": "USB flash drive",
+    "secret_word_id": 225,
+    "category": "technology",
+    "won": true,
+    "turns": 14,
+    "history": [
+        {
+            "turn": 1,
+            "type": "question",
+            "content": "Is it a living thing?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 2,
+            "type": "question",
+            "content": "Is it something that is man-made?",
+            "answer": "Yes",
+            "identified": false
+        },
+        {
+            "turn": 3,
+            "type": "question",
+            "content": "Is it a piece of technology?",
+            "answer": "Yes",
+            "identified": false
+        },
+        {
+            "turn": 4,
+            "type": "question",
+            "content": "Is it a type of electronic device?",
+            "answer": "Yes",
+            "identified": false
+        },
+        {
+            "turn": 5,
+            "type": "question",
+            "content": "Is it primarily used for communication?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 6,
+            "type": "question",
+            "content": "Is it used for entertainment?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 7,
+            "type": "question",
+            "content": "Is it used for computing or processing information?",
+            "answer": "Yes",
+            "identified": false
+        },
+        {
+            "turn": 8,
+            "type": "question",
+            "content": "Is it a computer?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 9,
+            "type": "question",
+            "content": "Is it a type of peripheral device?",
+            "answer": "Yes",
+            "identified": false
+        },
+        {
+            "turn": 10,
+            "type": "question",
+            "content": "Is it an input device?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 11,
+            "type": "question",
+            "content": "Is it an output device?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 12,
+            "type": "question",
+            "content": "Is it a storage device?",
+            "answer": "Yes",
+            "identified": false
+        },
+        {
+            "turn": 13,
+            "type": "question",
+            "content": "Is it a hard drive?",
+            "answer": "No",
+            "identified": false
+        },
+        {
+            "turn": 14,
+            "type": "question",
+            "content": "Is it a USB flash drive?",
+            "answer": "Yes",
+            "identified": true
+        }
+    ]
+}

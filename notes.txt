@@ -1,0 +1,26 @@
+LLM20Questions/
+├── .venv/
+├── .env
+├── .gitignore
+├── requirements.txt
+├── config.py
+├── llm.py
+├── game.py
+├── evaluation.py
+├── experiment.py
+├── data/
+│   └── word_bank.json
+├── results/
+│   ├── games.jsonl
+│   └── metrics.csv
+└── analysis.ipynb
+
+File	Purpose
+config.py	Model IDs and experiment settings
+llm.py	Unified API communication and cost tracking
+game.py	Rules and gameplay loop
+evaluation.py	Information gain, accuracy, and redundancy
+experiment.py	Execute and resume model pairings
+word_bank.json	Categorized secret words
+games.jsonl	Complete game transcripts
+analysis.ipynb	Statistical analysis and graphs

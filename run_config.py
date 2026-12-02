@@ -12,7 +12,7 @@ from pathlib import Path
 
 import game
 import word_bank
-from config import MODELS, MODEL_PARAMS, TEMPERATURE, MAX_TOKENS, MAX_QUESTIONS, WORD_BANK_PATH
+from config import MODELS, MODEL_PARAMS, TEMPERATURE, MAX_TOKENS, MAX_QUESTIONS
 
 
 def config_path(output_path):
@@ -43,8 +43,15 @@ def build_run_config(**experiment_settings):
             "question_guess_patterns": game.QUESTION_GUESS_PATTERNS,
             "generic_qualifiers": list(word_bank.GENERIC_QUALIFIERS),
         },
-        "word_bank_sha256": hashlib.sha256(Path(WORD_BANK_PATH).read_bytes()).hexdigest(),
+        "word_bank_sha256": word_bank_hash(),
     }
+
+
+def word_bank_hash():
+    """Hash of the word bank's content, unaffected by line endings or formatting
+    (git may convert line endings differently on another machine)."""
+    content = json.dumps(word_bank.load_word_bank(), sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
 def git_state():

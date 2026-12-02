@@ -12,11 +12,17 @@ from config import MODELS, SELECTIONS_PER_MODEL, SELECTIONS_PATH
 from experiment import load_results, save_result
 from game import select_secret_word
 from llm import get_total_cost
+from run_config import build_run_config, save_or_check_run_config
 from word_bank import load_word_bank
 
 
 def run_selection_experiment(selections_per_model, output_path):
     bank = load_word_bank()
+
+    # The target count is not part of the config, so it can be raised on resume
+    save_or_check_run_config(output_path, build_run_config(
+        experiment="B: word selection bias",
+    ))
 
     # Resume from the number of successful selections per model.
     # Failed selections are logged in the same file but not counted.

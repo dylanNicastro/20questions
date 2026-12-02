@@ -18,6 +18,7 @@ from config import (
 )
 from game import play_game
 from llm import get_total_cost
+from run_config import build_run_config, save_or_check_run_config
 from word_bank import load_word_bank
 
 
@@ -97,9 +98,19 @@ def play_with_retries(guesser, responder, bank, secret, seed, failures_path):
     return None
 
 
-def run_experiment(seed, results_path, failures_path=FAILURES_PATH):
+def run_experiment(seed, results_path, failures_path=FAILURES_PATH, limit=None):
+    """Run (or resume) Experiment A. limit caps the games played this session."""
     bank = load_word_bank()
     concepts = select_concepts(bank, seed, CONCEPTS_PER_CATEGORY)
+
+    save_or_check_run_config(results_path, build_run_config(
+        experiment="A: controlled gameplay",
+        seed=seed,
+        concepts_per_category=CONCEPTS_PER_CATEGORY,
+        concepts=[{"id": c["id"], "word": c["word"], "category": c["category"]} for c in concepts],
+        max_game_attempts=MAX_GAME_ATTEMPTS,
+    ))
+
     results = load_results(results_path)
 
     # Don't mix concept sets from different seeds in one results file
@@ -127,13 +138,22 @@ def run_experiment(seed, results_path, failures_path=FAILURES_PATH):
     starting_cost = get_total_cost()
 
     print(f"Seed {seed}: {len(concepts)} concepts, {len(pairings)} pairings")
+    played = 0
 
     # Concepts in the outer loop, so an interrupted run leaves all pairings
     # with a similar number of games over the same concepts
     for number, secret in enumerate(concepts, start=1):
+        if limit is not None and played >= limit:
+            break
+
         for (guesser_name, guesser), (responder_name, responder) in pairings:
             if (guesser, responder, secret["id"]) in completed:
                 continue
+
+            if limit is not None and played >= limit:
+                break
+
+            played += 1
 
             print(
                 f"[{finished + 1}/{total_games}] "
@@ -161,10 +181,14 @@ def run_experiment(seed, results_path, failures_path=FAILURES_PATH):
             )
 
     missing = total_games - finished
-    print("\nExperiment A complete.")
 
-    if missing:
-        print(f"{missing} game(s) failed; rerun to retry them.")
+    if limit is not None and played >= limit and missing:
+        print(f"\nStopped after --limit {limit} games; {missing} remaining. Rerun to continue.")
+    else:
+        print("\nExperiment A complete.")
+
+        if missing:
+            print(f"{missing} game(s) failed; rerun to retry them.")
 
     print(f"Session cost: ${get_total_cost() - starting_cost:.6f}")
     print(f"Total API spending: ${get_total_cost():.6f}")
@@ -175,6 +199,7 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--output", default=RESULTS_PATH)
     parser.add_argument("--failures", default=FAILURES_PATH)
+    parser.add_argument("--limit", type=int, help="Max games to play this session")
     args = parser.parse_args()
 
-    run_experiment(args.seed, args.output, args.failures)
+    run_experiment(args.seed, args.output, args.failures, args.limit)

@@ -1,0 +1,449 @@
+{
+  "strict": {
+    "complete_concepts": 50,
+    "excluded_concepts": 0,
+    "games_used": 800,
+    "bootstrap_repetitions": 10000,
+    "overall": {
+      "rate": 0.27875,
+      "ci95": [
+        0.23,
+        0.3275
+      ]
+    },
+    "roles": {
+      "guesser": {
+        "models": {
+          "deepseek/deepseek-v4-flash-0731": {
+            "rate": 0.27,
+            "ci95": [
+              0.205,
+              0.335
+            ]
+          },
+          "google/gemini-2.5-flash-lite": {
+            "rate": 0.285,
+            "ci95": [
+              0.205,
+              0.365
+            ]
+          },
+          "meta-llama/llama-3.3-70b-instruct": {
+            "rate": 0.295,
+            "ci95": [
+              0.225,
+              0.365
+            ]
+          },
+          "openai/gpt-4o-mini": {
+            "rate": 0.265,
+            "ci95": [
+              0.2,
+              0.335
+            ]
+          }
+        },
+        "comparisons": [
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "google/gemini-2.5-flash-lite",
+            "difference": -0.015,
+            "ci95": [
+              -0.10499999999999998,
+              0.07500000000000001
+            ],
+            "p": 0.8443155684431557,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": -0.025,
+            "ci95": [
+              -0.11000000000000001,
+              0.06499999999999997
+            ],
+            "p": 0.6842315768423157,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.005,
+            "ci95": [
+              -0.07,
+              0.07500000000000001
+            ],
+            "p": 1.0,
+            "p_holm": 1
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": -0.01,
+            "ci95": [
+              -0.10499999999999998,
+              0.08000000000000002
+            ],
+            "p": 0.9141085891410858,
+            "p_holm": 1
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.02,
+            "ci95": [
+              -0.03999999999999998,
+              0.07500000000000001
+            ],
+            "p": 0.6408359164083591,
+            "p_holm": 1
+          },
+          {
+            "a": "meta-llama/llama-3.3-70b-instruct",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.03,
+            "ci95": [
+              -0.06,
+              0.11999999999999997
+            ],
+            "p": 0.6194380561943805,
+            "p_holm": 1
+          }
+        ]
+      },
+      "responder": {
+        "models": {
+          "deepseek/deepseek-v4-flash-0731": {
+            "rate": 0.3,
+            "ci95": [
+              0.235,
+              0.365
+            ]
+          },
+          "google/gemini-2.5-flash-lite": {
+            "rate": 0.29,
+            "ci95": [
+              0.23,
+              0.35
+            ]
+          },
+          "meta-llama/llama-3.3-70b-instruct": {
+            "rate": 0.285,
+            "ci95": [
+              0.225,
+              0.345
+            ]
+          },
+          "openai/gpt-4o-mini": {
+            "rate": 0.24,
+            "ci95": [
+              0.18,
+              0.3
+            ]
+          }
+        },
+        "comparisons": [
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "google/gemini-2.5-flash-lite",
+            "difference": 0.01,
+            "ci95": [
+              -0.044999999999999984,
+              0.06499999999999997
+            ],
+            "p": 0.8799120087991201,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": 0.015,
+            "ci95": [
+              -0.05500000000000002,
+              0.09000000000000002
+            ],
+            "p": 0.8132186781321867,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.06,
+            "ci95": [
+              -0.0050000000000000044,
+              0.12000000000000002
+            ],
+            "p": 0.147985201479852,
+            "p_holm": 1
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": 0.005,
+            "ci95": [
+              -0.065,
+              0.07500000000000001
+            ],
+            "p": 1.0,
+            "p_holm": 1
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.05,
+            "ci95": [
+              0.0,
+              0.1
+            ],
+            "p": 0.14538546145385461,
+            "p_holm": 1
+          },
+          {
+            "a": "meta-llama/llama-3.3-70b-instruct",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.045,
+            "ci95": [
+              -0.014999999999999958,
+              0.10499999999999998
+            ],
+            "p": 0.2161783821617838,
+            "p_holm": 1
+          }
+        ]
+      }
+    },
+    "notes": [
+      "Concept-block stratified bootstrap preserves pairing and category counts.",
+      "Paired Monte Carlo sign-flip tests assume exchangeability under the null; Holm adjustment across both roles.",
+      "Intervals are pointwise, not simultaneous; inference conditional on tested models and reference categories."
+    ]
+  },
+  "semantic_comparison": {
+    "coverage": 1.0,
+    "loss_to_win": 17,
+    "win_to_loss": 0,
+    "strict_rate": 0.27875,
+    "semantic_rate": 0.3
+  },
+  "semantic": {
+    "complete_concepts": 50,
+    "excluded_concepts": 0,
+    "games_used": 800,
+    "bootstrap_repetitions": 10000,
+    "overall": {
+      "rate": 0.3,
+      "ci95": [
+        0.2475,
+        0.3525
+      ]
+    },
+    "roles": {
+      "guesser": {
+        "models": {
+          "deepseek/deepseek-v4-flash-0731": {
+            "rate": 0.355,
+            "ci95": [
+              0.29,
+              0.42
+            ]
+          },
+          "google/gemini-2.5-flash-lite": {
+            "rate": 0.285,
+            "ci95": [
+              0.205,
+              0.365
+            ]
+          },
+          "meta-llama/llama-3.3-70b-instruct": {
+            "rate": 0.295,
+            "ci95": [
+              0.225,
+              0.365
+            ]
+          },
+          "openai/gpt-4o-mini": {
+            "rate": 0.265,
+            "ci95": [
+              0.2,
+              0.335
+            ]
+          }
+        },
+        "comparisons": [
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "google/gemini-2.5-flash-lite",
+            "difference": 0.07,
+            "ci95": [
+              -0.009999999999999953,
+              0.15
+            ],
+            "p": 0.1307869213078692,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": 0.06,
+            "ci95": [
+              -0.015000000000000013,
+              0.135
+            ],
+            "p": 0.19668033196680332,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.09,
+            "ci95": [
+              0.02999999999999997,
+              0.15
+            ],
+            "p": 0.010498950104989501,
+            "p_holm": 0.125987401259874
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": -0.01,
+            "ci95": [
+              -0.10499999999999998,
+              0.08000000000000002
+            ],
+            "p": 0.9141085891410858,
+            "p_holm": 1
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.02,
+            "ci95": [
+              -0.03999999999999998,
+              0.07500000000000001
+            ],
+            "p": 0.6408359164083591,
+            "p_holm": 1
+          },
+          {
+            "a": "meta-llama/llama-3.3-70b-instruct",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.03,
+            "ci95": [
+              -0.06,
+              0.11999999999999997
+            ],
+            "p": 0.6194380561943805,
+            "p_holm": 1
+          }
+        ]
+      },
+      "responder": {
+        "models": {
+          "deepseek/deepseek-v4-flash-0731": {
+            "rate": 0.33,
+            "ci95": [
+              0.26,
+              0.395
+            ]
+          },
+          "google/gemini-2.5-flash-lite": {
+            "rate": 0.32,
+            "ci95": [
+              0.255,
+              0.385
+            ]
+          },
+          "meta-llama/llama-3.3-70b-instruct": {
+            "rate": 0.305,
+            "ci95": [
+              0.24,
+              0.37
+            ]
+          },
+          "openai/gpt-4o-mini": {
+            "rate": 0.245,
+            "ci95": [
+              0.185,
+              0.305
+            ]
+          }
+        },
+        "comparisons": [
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "google/gemini-2.5-flash-lite",
+            "difference": 0.01,
+            "ci95": [
+              -0.04999999999999999,
+              0.06512499999999818
+            ],
+            "p": 0.8824117588241176,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": 0.025,
+            "ci95": [
+              -0.040000000000000036,
+              0.09499999999999997
+            ],
+            "p": 0.6311368863113689,
+            "p_holm": 1
+          },
+          {
+            "a": "deepseek/deepseek-v4-flash-0731",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.085,
+            "ci95": [
+              0.025000000000000022,
+              0.14499999999999996
+            ],
+            "p": 0.029597040295970403,
+            "p_holm": 0.3046695330466953
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "meta-llama/llama-3.3-70b-instruct",
+            "difference": 0.015,
+            "ci95": [
+              -0.06,
+              0.09
+            ],
+            "p": 0.8197180281971803,
+            "p_holm": 1
+          },
+          {
+            "a": "google/gemini-2.5-flash-lite",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.075,
+            "ci95": [
+              0.024999999999999967,
+              0.12500000000000003
+            ],
+            "p": 0.027697230276972302,
+            "p_holm": 0.3046695330466953
+          },
+          {
+            "a": "meta-llama/llama-3.3-70b-instruct",
+            "b": "openai/gpt-4o-mini",
+            "difference": 0.06,
+            "ci95": [
+              0.0,
+              0.12
+            ],
+            "p": 0.11728827117288271,
+            "p_holm": 1
+          }
+        ]
+      }
+    },
+    "notes": [
+      "Concept-block stratified bootstrap preserves pairing and category counts.",
+      "Paired Monte Carlo sign-flip tests assume exchangeability under the null; Holm adjustment across both roles.",
+      "Intervals are pointwise, not simultaneous; inference conditional on tested models and reference categories."
+    ]
+  }
+}

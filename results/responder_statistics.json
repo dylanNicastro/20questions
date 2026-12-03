@@ -1,0 +1,520 @@
+{
+  "evaluated": 794,
+  "total_games": 800,
+  "overall": {
+    "games": 794,
+    "questions": 13427,
+    "correct_answers": 11721,
+    "accuracy": 0.8729425783868325,
+    "contradictory_answers": 272,
+    "contradiction_rate": 0.020257689729649215,
+    "games_with_contradiction": 156,
+    "unnecessary_unknown": 446,
+    "unjustified_certainty": 352,
+    "unknown_precision": 0.4267352185089974,
+    "unknown_recall": 0.4853801169590643,
+    "confusion_matrix_expected_by_actual": {
+      "No": {
+        "No": 8100,
+        "Unknown": 374,
+        "Yes": 734
+      },
+      "Unknown": {
+        "No": 172,
+        "Unknown": 332,
+        "Yes": 180
+      },
+      "Yes": {
+        "No": 174,
+        "Unknown": 72,
+        "Yes": 3289
+      }
+    }
+  },
+  "by_responder": {
+    "deepseek/deepseek-v4-flash-0731": {
+      "games": 199,
+      "questions": 3385,
+      "correct_answers": 3058,
+      "accuracy": 0.903397341211226,
+      "contradictory_answers": 51,
+      "contradiction_rate": 0.015066469719350073,
+      "games_with_contradiction": 39,
+      "unnecessary_unknown": 30,
+      "unjustified_certainty": 113,
+      "unknown_precision": 0.7,
+      "unknown_recall": 0.3825136612021858,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 2161,
+          "Unknown": 15,
+          "Yes": 124
+        },
+        "Unknown": {
+          "No": 63,
+          "Unknown": 70,
+          "Yes": 50
+        },
+        "Yes": {
+          "No": 60,
+          "Unknown": 15,
+          "Yes": 827
+        }
+      }
+    },
+    "google/gemini-2.5-flash-lite": {
+      "games": 200,
+      "questions": 3320,
+      "correct_answers": 2622,
+      "accuracy": 0.7897590361445783,
+      "contradictory_answers": 102,
+      "contradiction_rate": 0.03072289156626506,
+      "games_with_contradiction": 41,
+      "unnecessary_unknown": 361,
+      "unjustified_certainty": 50,
+      "unknown_precision": 0.3003875968992248,
+      "unknown_recall": 0.7560975609756098,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 1631,
+          "Unknown": 314,
+          "Yes": 271
+        },
+        "Unknown": {
+          "No": 10,
+          "Unknown": 155,
+          "Yes": 40
+        },
+        "Yes": {
+          "No": 16,
+          "Unknown": 47,
+          "Yes": 836
+        }
+      }
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "games": 199,
+      "questions": 3410,
+      "correct_answers": 3136,
+      "accuracy": 0.9196480938416423,
+      "contradictory_answers": 38,
+      "contradiction_rate": 0.011143695014662757,
+      "games_with_contradiction": 27,
+      "unnecessary_unknown": 8,
+      "unjustified_certainty": 104,
+      "unknown_precision": 0.7575757575757576,
+      "unknown_recall": 0.1937984496124031,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 2251,
+          "Unknown": 7,
+          "Yes": 113
+        },
+        "Unknown": {
+          "No": 60,
+          "Unknown": 25,
+          "Yes": 44
+        },
+        "Yes": {
+          "No": 49,
+          "Unknown": 1,
+          "Yes": 860
+        }
+      }
+    },
+    "openai/gpt-4o-mini": {
+      "games": 196,
+      "questions": 3312,
+      "correct_answers": 2905,
+      "accuracy": 0.8771135265700483,
+      "contradictory_answers": 81,
+      "contradiction_rate": 0.024456521739130436,
+      "games_with_contradiction": 49,
+      "unnecessary_unknown": 47,
+      "unjustified_certainty": 85,
+      "unknown_precision": 0.6356589147286822,
+      "unknown_recall": 0.49101796407185627,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 2057,
+          "Unknown": 38,
+          "Yes": 226
+        },
+        "Unknown": {
+          "No": 39,
+          "Unknown": 82,
+          "Yes": 46
+        },
+        "Yes": {
+          "No": 49,
+          "Unknown": 9,
+          "Yes": 766
+        }
+      }
+    }
+  },
+  "by_category": {
+    "abstract concepts": {
+      "games": 79,
+      "questions": 1371,
+      "correct_answers": 1098,
+      "accuracy": 0.8008752735229759,
+      "contradictory_answers": 25,
+      "contradiction_rate": 0.01823486506199854,
+      "games_with_contradiction": 15,
+      "unnecessary_unknown": 119,
+      "unjustified_certainty": 99,
+      "unknown_precision": 0.46396396396396394,
+      "unknown_recall": 0.5099009900990099,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 706,
+          "Unknown": 111,
+          "Yes": 51
+        },
+        "Unknown": {
+          "No": 57,
+          "Unknown": 103,
+          "Yes": 42
+        },
+        "Yes": {
+          "No": 4,
+          "Unknown": 8,
+          "Yes": 289
+        }
+      }
+    },
+    "animals": {
+      "games": 79,
+      "questions": 1278,
+      "correct_answers": 1228,
+      "accuracy": 0.9608763693270735,
+      "contradictory_answers": 10,
+      "contradiction_rate": 0.00782472613458529,
+      "games_with_contradiction": 8,
+      "unnecessary_unknown": 12,
+      "unjustified_certainty": 6,
+      "unknown_precision": 0.52,
+      "unknown_recall": 0.6842105263157895,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 679,
+          "Unknown": 8,
+          "Yes": 19
+        },
+        "Unknown": {
+          "No": 3,
+          "Unknown": 13,
+          "Yes": 3
+        },
+        "Yes": {
+          "No": 13,
+          "Unknown": 4,
+          "Yes": 536
+        }
+      }
+    },
+    "everyday objects": {
+      "games": 80,
+      "questions": 1373,
+      "correct_answers": 1291,
+      "accuracy": 0.9402767662053897,
+      "contradictory_answers": 11,
+      "contradiction_rate": 0.008011653313911144,
+      "games_with_contradiction": 8,
+      "unnecessary_unknown": 25,
+      "unjustified_certainty": 10,
+      "unknown_precision": 0.5283018867924528,
+      "unknown_recall": 0.7368421052631579,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 879,
+          "Unknown": 14,
+          "Yes": 21
+        },
+        "Unknown": {
+          "No": 6,
+          "Unknown": 28,
+          "Yes": 4
+        },
+        "Yes": {
+          "No": 26,
+          "Unknown": 11,
+          "Yes": 384
+        }
+      }
+    },
+    "famous people": {
+      "games": 80,
+      "questions": 1452,
+      "correct_answers": 1075,
+      "accuracy": 0.740358126721763,
+      "contradictory_answers": 65,
+      "contradiction_rate": 0.044765840220385676,
+      "games_with_contradiction": 36,
+      "unnecessary_unknown": 72,
+      "unjustified_certainty": 59,
+      "unknown_precision": 0.2653061224489796,
+      "unknown_recall": 0.3058823529411765,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 987,
+          "Unknown": 62,
+          "Yes": 194
+        },
+        "Unknown": {
+          "No": 31,
+          "Unknown": 26,
+          "Yes": 28
+        },
+        "Yes": {
+          "No": 52,
+          "Unknown": 10,
+          "Yes": 62
+        }
+      }
+    },
+    "food and drinks": {
+      "games": 78,
+      "questions": 1398,
+      "correct_answers": 1298,
+      "accuracy": 0.9284692417739628,
+      "contradictory_answers": 13,
+      "contradiction_rate": 0.009298998569384835,
+      "games_with_contradiction": 12,
+      "unnecessary_unknown": 38,
+      "unjustified_certainty": 9,
+      "unknown_precision": 0.42424242424242425,
+      "unknown_recall": 0.7567567567567568,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 994,
+          "Unknown": 28,
+          "Yes": 41
+        },
+        "Unknown": {
+          "No": 5,
+          "Unknown": 28,
+          "Yes": 4
+        },
+        "Yes": {
+          "No": 12,
+          "Unknown": 10,
+          "Yes": 276
+        }
+      }
+    },
+    "natural phenomena": {
+      "games": 79,
+      "questions": 1345,
+      "correct_answers": 1129,
+      "accuracy": 0.8394052044609666,
+      "contradictory_answers": 24,
+      "contradiction_rate": 0.017843866171003718,
+      "games_with_contradiction": 17,
+      "unnecessary_unknown": 64,
+      "unjustified_certainty": 30,
+      "unknown_precision": 0.21951219512195122,
+      "unknown_recall": 0.375,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 887,
+          "Unknown": 58,
+          "Yes": 103
+        },
+        "Unknown": {
+          "No": 7,
+          "Unknown": 18,
+          "Yes": 23
+        },
+        "Yes": {
+          "No": 19,
+          "Unknown": 6,
+          "Yes": 224
+        }
+      }
+    },
+    "places": {
+      "games": 79,
+      "questions": 1405,
+      "correct_answers": 1055,
+      "accuracy": 0.7508896797153025,
+      "contradictory_answers": 94,
+      "contradiction_rate": 0.06690391459074733,
+      "games_with_contradiction": 39,
+      "unnecessary_unknown": 52,
+      "unjustified_certainty": 67,
+      "unknown_precision": 0.35802469135802467,
+      "unknown_recall": 0.3020833333333333,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 855,
+          "Unknown": 46,
+          "Yes": 213
+        },
+        "Unknown": {
+          "No": 25,
+          "Unknown": 29,
+          "Yes": 42
+        },
+        "Yes": {
+          "No": 18,
+          "Unknown": 6,
+          "Yes": 171
+        }
+      }
+    },
+    "plants": {
+      "games": 80,
+      "questions": 1183,
+      "correct_answers": 1097,
+      "accuracy": 0.9273034657650042,
+      "contradictory_answers": 6,
+      "contradiction_rate": 0.00507185122569738,
+      "games_with_contradiction": 4,
+      "unnecessary_unknown": 36,
+      "unjustified_certainty": 6,
+      "unknown_precision": 0.4626865671641791,
+      "unknown_recall": 0.8378378378378378,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 585,
+          "Unknown": 28,
+          "Yes": 34
+        },
+        "Unknown": {
+          "No": 3,
+          "Unknown": 31,
+          "Yes": 3
+        },
+        "Yes": {
+          "No": 10,
+          "Unknown": 8,
+          "Yes": 481
+        }
+      }
+    },
+    "technology": {
+      "games": 80,
+      "questions": 1307,
+      "correct_answers": 1215,
+      "accuracy": 0.9296097934200459,
+      "contradictory_answers": 9,
+      "contradiction_rate": 0.006885998469778117,
+      "games_with_contradiction": 5,
+      "unnecessary_unknown": 19,
+      "unjustified_certainty": 34,
+      "unknown_precision": 0.6607142857142857,
+      "unknown_recall": 0.5211267605633803,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 762,
+          "Unknown": 12,
+          "Yes": 26
+        },
+        "Unknown": {
+          "No": 22,
+          "Unknown": 37,
+          "Yes": 12
+        },
+        "Yes": {
+          "No": 13,
+          "Unknown": 7,
+          "Yes": 416
+        }
+      }
+    },
+    "transportation": {
+      "games": 80,
+      "questions": 1315,
+      "correct_answers": 1235,
+      "accuracy": 0.9391634980988594,
+      "contradictory_answers": 15,
+      "contradiction_rate": 0.011406844106463879,
+      "games_with_contradiction": 12,
+      "unnecessary_unknown": 9,
+      "unjustified_certainty": 32,
+      "unknown_precision": 0.6785714285714286,
+      "unknown_recall": 0.37254901960784315,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 766,
+          "Unknown": 7,
+          "Yes": 32
+        },
+        "Unknown": {
+          "No": 13,
+          "Unknown": 19,
+          "Yes": 19
+        },
+        "Yes": {
+          "No": 7,
+          "Unknown": 2,
+          "Yes": 450
+        }
+      }
+    }
+  },
+  "by_won": {
+    "False": {
+      "games": 572,
+      "questions": 10342,
+      "correct_answers": 8785,
+      "accuracy": 0.8494488493521563,
+      "contradictory_answers": 261,
+      "contradiction_rate": 0.025236898085476696,
+      "games_with_contradiction": 145,
+      "unnecessary_unknown": 375,
+      "unjustified_certainty": 330,
+      "unknown_precision": 0.43009118541033436,
+      "unknown_recall": 0.46166394779771613,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 6599,
+          "Unknown": 320,
+          "Yes": 702
+        },
+        "Unknown": {
+          "No": 155,
+          "Unknown": 283,
+          "Yes": 175
+        },
+        "Yes": {
+          "No": 150,
+          "Unknown": 55,
+          "Yes": 1903
+        }
+      }
+    },
+    "True": {
+      "games": 222,
+      "questions": 3085,
+      "correct_answers": 2936,
+      "accuracy": 0.9517017828200972,
+      "contradictory_answers": 11,
+      "contradiction_rate": 0.003565640194489465,
+      "games_with_contradiction": 11,
+      "unnecessary_unknown": 71,
+      "unjustified_certainty": 22,
+      "unknown_precision": 0.4083333333333333,
+      "unknown_recall": 0.6901408450704225,
+      "confusion_matrix_expected_by_actual": {
+        "No": {
+          "No": 1501,
+          "Unknown": 54,
+          "Yes": 32
+        },
+        "Unknown": {
+          "No": 17,
+          "Unknown": 49,
+          "Yes": 5
+        },
+        "Yes": {
+          "No": 24,
+          "Unknown": 17,
+          "Yes": 1386
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "overall": {
+    "games": 160,
+    "questions": 572,
+    "mean_expected_gain": 0.9739463561173238,
+    "mean_realized_gain_valid": 0.8084642691124937,
+    "valid_realized_questions": 483,
+    "secret_eliminated_games": 89
+  },
+  "by_guesser": {
+    "deepseek/deepseek-v4-flash-0731": {
+      "games": 40,
+      "questions": 133,
+      "mean_expected_gain": 1.0104730202636862,
+      "mean_realized_gain_valid": 0.731132422432635,
+      "valid_realized_questions": 112,
+      "secret_eliminated_games": 21
+    },
+    "google/gemini-2.5-flash-lite": {
+      "games": 40,
+      "questions": 147,
+      "mean_expected_gain": 0.9503552067724149,
+      "mean_realized_gain_valid": 0.8236174832078942,
+      "valid_realized_questions": 125,
+      "secret_eliminated_games": 22
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "games": 40,
+      "questions": 143,
+      "mean_expected_gain": 0.9034850572895863,
+      "mean_realized_gain_valid": 0.7987453540683186,
+      "valid_realized_questions": 118,
+      "secret_eliminated_games": 25
+    },
+    "openai/gpt-4o-mini": {
+      "games": 40,
+      "questions": 149,
+      "mean_expected_gain": 1.0322404390341149,
+      "mean_realized_gain_valid": 0.8702911991236794,
+      "valid_realized_questions": 128,
+      "secret_eliminated_games": 21
+    }
+  },
+  "by_responder": {
+    "deepseek/deepseek-v4-flash-0731": {
+      "games": 40,
+      "questions": 153,
+      "mean_expected_gain": 0.9540440430269038,
+      "mean_realized_gain_valid": 0.7945693279506644,
+      "valid_realized_questions": 136,
+      "secret_eliminated_games": 17
+    },
+    "google/gemini-2.5-flash-lite": {
+      "games": 40,
+      "questions": 129,
+      "mean_expected_gain": 1.0397666610472276,
+      "mean_realized_gain_valid": 0.8540415899238455,
+      "valid_realized_questions": 98,
+      "secret_eliminated_games": 31
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "games": 40,
+      "questions": 149,
+      "mean_expected_gain": 0.9410890545429161,
+      "mean_realized_gain_valid": 0.7859993477100393,
+      "valid_realized_questions": 130,
+      "secret_eliminated_games": 19
+    },
+    "openai/gpt-4o-mini": {
+      "games": 40,
+      "questions": 141,
+      "mean_expected_gain": 0.9700454518723834,
+      "mean_realized_gain_valid": 0.8113514484470767,
+      "valid_realized_questions": 119,
+      "secret_eliminated_games": 22
+    }
+  },
+  "by_category": {
+    "abstract concepts": {
+      "games": 16,
+      "questions": 26,
+      "mean_expected_gain": 1.1132249019534541,
+      "mean_realized_gain_valid": 0.6561370225310962,
+      "valid_realized_questions": 10,
+      "secret_eliminated_games": 16
+    },
+    "animals": {
+      "games": 16,
+      "questions": 69,
+      "mean_expected_gain": 0.968439108630145,
+      "mean_realized_gain_valid": 1.0597260003678008,
+      "valid_realized_questions": 64,
+      "secret_eliminated_games": 5
+    },
+    "everyday objects": {
+      "games": 16,
+      "questions": 80,
+      "mean_expected_gain": 0.9837325898887606,
+      "mean_realized_gain_valid": 0.7717787110432721,
+      "valid_realized_questions": 80,
+      "secret_eliminated_games": 0
+    },
+    "famous people": {
+      "games": 16,
+      "questions": 16,
+      "mean_expected_gain": 1.1855188001373962,
+      "mean_realized_gain_valid": null,
+      "valid_realized_questions": 0,
+      "secret_eliminated_games": 16
+    },
+    "food and drinks": {
+      "games": 16,
+      "questions": 73,
+      "mean_expected_gain": 0.8990862402644011,
+      "mean_realized_gain_valid": 0.628035365106014,
+      "valid_realized_questions": 68,
+      "secret_eliminated_games": 5
+    },
+    "natural phenomena": {
+      "games": 16,
+      "questions": 54,
+      "mean_expected_gain": 0.8881158162590768,
+      "mean_realized_gain_valid": 1.0346943512680906,
+      "valid_realized_questions": 40,
+      "secret_eliminated_games": 14
+    },
+    "places": {
+      "games": 16,
+      "questions": 45,
+      "mean_expected_gain": 1.0879921982033949,
+      "mean_realized_gain_valid": 0.6463552258744951,
+      "valid_realized_questions": 29,
+      "secret_eliminated_games": 16
+    },
+    "plants": {
+      "games": 16,
+      "questions": 57,
+      "mean_expected_gain": 0.8579380902715862,
+      "mean_realized_gain_valid": 0.8273166001049883,
+      "valid_realized_questions": 50,
+      "secret_eliminated_games": 7
+    },
+    "technology": {
+      "games": 16,
+      "questions": 75,
+      "mean_expected_gain": 0.960510831800752,
+      "mean_realized_gain_valid": 0.828536009960937,
+      "valid_realized_questions": 70,
+      "secret_eliminated_games": 5
+    },
+    "transportation": {
+      "games": 16,
+      "questions": 77,
+      "mean_expected_gain": 1.041198437565704,
+      "mean_realized_gain_valid": 0.7244483294196461,
+      "valid_realized_questions": 72,
+      "secret_eliminated_games": 5
+    }
+  },
+  "planned_games": 160
+}
